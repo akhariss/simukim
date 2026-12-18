@@ -134,8 +134,9 @@
                                                             {{ $autoAbs }}%
                                                         </span>
                                                     @else
+                                                        @php $kompVal = $nilai?->nilai_komponen[$komp->id] ?? null; @endphp
                                                         <div x-show="!isEdit" class="font-bold font-mono text-slate-800 dark:text-slate-200">
-                                                            {{ $nilai?->nilai_komponen[$komp->id] !== null && $nilai?->nilai_komponen[$komp->id] !== '' ? $nilai->nilai_komponen[$komp->id] : '-' }}
+                                                            {{ $kompVal !== null && $kompVal !== '' ? $kompVal : '-' }}
                                                         </div>
                                                         <div x-show="isEdit">
                                                             <input
@@ -144,7 +145,7 @@
                                                                 min="0"
                                                                 max="100"
                                                                 name="nilai[{{ $santri->id }}][komponen][{{ $komp->id }}]"
-                                                                value="{{ $nilai?->nilai_komponen[$komp->id] ?? '' }}"
+                                                                value="{{ $kompVal ?? '' }}"
                                                                 placeholder="0-100"
                                                                 :disabled="isMobile || !isEdit"
                                                                 class="w-18 text-center px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
@@ -206,11 +207,12 @@
                                                     <input type="hidden" name="nilai[{{ $santri->id }}][komponen][{{ $komp->id }}]" value="{{ $autoAbs }}" :disabled="!isMobile || !isEdit">
                                                     <p class="font-bold text-blue-600 font-mono">{{ $autoAbs }}%</p>
                                                 @else
+                                                    @php $kompVal = $nilai?->nilai_komponen[$komp->id] ?? null; @endphp
                                                     <div x-show="!isEdit" class="font-bold font-mono text-slate-800 dark:text-slate-200 py-1">
-                                                        {{ $nilai?->nilai_komponen[$komp->id] !== null && $nilai?->nilai_komponen[$komp->id] !== '' ? $nilai->nilai_komponen[$komp->id] : '-' }}
+                                                        {{ $kompVal !== null && $kompVal !== '' ? $kompVal : '-' }}
                                                     </div>
                                                     <div x-show="isEdit">
-                                                        <input type="number" step="0.5" min="0" max="100" name="nilai[{{ $santri->id }}][komponen][{{ $komp->id }}]" value="{{ $nilai?->nilai_komponen[$komp->id] ?? '' }}" :disabled="!isMobile || !isEdit" class="w-full px-2 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                                                        <input type="number" step="0.5" min="0" max="100" name="nilai[{{ $santri->id }}][komponen][{{ $komp->id }}]" value="{{ $kompVal ?? '' }}" :disabled="!isMobile || !isEdit" class="w-full px-2 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
                                                     </div>
                                                 @endif
                                             </div>

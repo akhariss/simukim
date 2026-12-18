@@ -46,7 +46,7 @@
                                     <label class="flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition"
                                            :class="selectedNewKamarId == r.id ? 'border-amber-500 bg-amber-50/70 dark:bg-slate-800 ring-1 ring-amber-500' : 'border-slate-200 dark:border-slate-700/80 hover:bg-white dark:hover:bg-slate-800/50'">
                                         <div class="flex items-center gap-2.5">
-                                            <input type="radio" name="kamar_baru_id" :value="r.id" x-model="selectedNewKamarId" required class="text-amber-600 focus:ring-amber-500 cursor-pointer">
+                                            <input type="radio" name="kamar_tujuan_id" :value="r.id" x-model="selectedNewKamarId" required class="text-amber-600 focus:ring-amber-500 cursor-pointer">
                                             <div>
                                                 <div class="font-bold text-xs text-slate-900 dark:text-white font-mono" x-text="'Kamar ' + r.nomor_kamar"></div>
                                                 <div class="text-[10px] text-slate-400" x-text="r.gedung + ' • Lantai ' + r.lantai"></div>
@@ -70,7 +70,7 @@
                             </div>
                             <div>
                                 <label class="block text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Alasan Kepindahan</label>
-                                <input type="text" name="alasan" placeholder="Penyesuaian belajar / kesehatan..." class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                <input type="text" name="alasan_pindah" placeholder="Penyesuaian belajar / kesehatan..." class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                             </div>
                         </div>
                     </div>
